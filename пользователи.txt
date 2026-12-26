@@ -1,0 +1,7 @@
+Администратор:
+Email: admin@mail.ru
+Пароль: password
+
+Обычный пользователь:
+Email: user@mail.ru
+Пароль: password
