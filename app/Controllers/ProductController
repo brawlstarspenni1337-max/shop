@@ -1,0 +1,21 @@
+<?php
+namespace App\Controllers;
+use App\Models\Product;
+
+class ProductController {
+    public function show() {
+        $id = $_GET['id'] ?? null;
+        if (!$id) {
+            header("Location: /");
+            exit;
+        }
+        $product = Product::getById($id);
+        if (!$product) {
+            http_response_code(404);
+            echo "<h1>Товар не найден</h1>";
+            exit;
+        }
+        require __DIR__ . '/../Views/layouts/main.php';
+        require __DIR__ . '/../Views/product.php';
+    }
+}
