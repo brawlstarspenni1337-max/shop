@@ -1,0 +1,18 @@
+<?php
+namespace App\Controllers;
+use App\Models\Product;
+
+class HomeController {
+    public function index() {
+        $categoryId = $_GET['category'] ?? null;
+        $minPrice   = $_GET['min_price'] ?? null;
+        $maxPrice   = $_GET['max_price'] ?? null;
+        $inStock    = !empty($_GET['in_stock']);
+
+        $products   = Product::getAll($categoryId, $minPrice, $maxPrice, $inStock);
+        $categories = Product::getCategories();
+
+        require __DIR__ . '/../Views/layouts/main.php';
+        require __DIR__ . '/../Views/home.php';
+    }
+}
